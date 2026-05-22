@@ -1,0 +1,5 @@
+This synthetic image shows two overlapping rotated Gaussian sources in a one-hundred by one-hundred pixel field at signal-to-noise ratio of fifteen.
+
+Starting from deliberately poor initial guesses, the optimizer adjusts all thirteen model parameters jointly. The left panel shows the evolving three-dimensional surface as the fit progresses. The right panel tracks residuals against the noisy data, with ellipses marking the estimated source geometry. As iterations accumulate, the surface settles onto the data and both ellipses converge on the true source positions.
+
+The fit has converged. The camera now orbits the fitted data — residuals are small and symmetric, and both components are cleanly recovered.

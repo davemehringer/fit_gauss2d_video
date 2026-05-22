@@ -1,0 +1,21 @@
+Astroviper’s multi-Gaussian 2D fitter is designed for compact or moderately blended structure in astronomical image planes.
+
+The core idea is simple. Represent one image plane as a shared background offset plus a sum of rotated elliptical Gaussian components.
+
+Each component has an amplitude, a center in x and y, two widths, and a rotation angle. Internally, the optimizer works with sigma widths, and all component parameters are packed into one vector together with the shared offset.
+
+User guesses can arrive in a more astronomer-friendly form, often using full width half max values. Before fitting, those guesses are normalized into the internal parameterization.
+
+If guesses are not supplied, the fitter seeds itself from the retained pixels. It estimates the background from a median, then greedily selects the brightest remaining peak, suppresses a neighborhood around that peak, and repeats for the requested number of components.
+
+Not every pixel participates in the fit. The code first combines any user mask with minimum and maximum threshold logic. Only the retained coordinates and data values are flattened and passed downstream.
+
+The actual optimization uses sci pie optimize curve fit with bounds. Instead of solving one component at a time, it adjusts the full packed parameter vector jointly so the summed model best matches the retained data. Optionally, parameters can be bounded to reflect prior knowledge or physical constraints. Parameters can also effectively be fixed by setting the lower and upper bounds so that they are separated by a small tolerance.
+
+The output is more than just best-fit amplitudes and centers. The fitter can also return model and residual images, success indicators, variance explained, and parameter uncertainties when the covariance estimate is well behaved.
+
+Coordinate semantics also matter. Depending on the input and settings, the fit may be interpreted and reported in pixel coordinates, world coordinates, or both.
+
+So the workflow is: choose a fit plane, retain trusted pixels, seed the offset and peaks, optimize the multi-Gaussian model, and then inspect the residuals before drawing scientific conclusions.
+
+This makes the current implementation a practical, general image-plane fitter, with a natural next step of integrating more metadata-aware image semantics through the xradio schema layer.

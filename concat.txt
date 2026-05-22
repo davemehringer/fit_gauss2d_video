@@ -1,0 +1,11 @@
+# Update path quality folder (480p15, 720p30, or 1080p60) to match render preset.
+file 'media/videos/script/480p15/Scene01_OpeningScope.mp4'
+file 'media/videos/script/480p15/Scene02_ModelDefinition.mp4'
+file 'media/videos/script/480p15/Scene03_ParameterizationAndInternalState.mp4'
+file 'media/videos/script/480p15/Scene04_InputConventionsFwhmSigma.mp4'
+file 'media/videos/script/480p15/Scene05_AutoSeedingWorkflow.mp4'
+file 'media/videos/script/480p15/Scene06_MaskingAndRetainedPixels.mp4'
+file 'media/videos/script/480p15/Scene07_CurveFitOptimization.mp4'
+file 'media/videos/script/480p15/Scene08_OutputsAndDiagnostics.mp4'
+file 'media/videos/script/480p15/Scene09_PixelVsWorldCoordinates.mp4'
+file 'media/videos/script/480p15/Scene10_LimitationsAndRoadmap.mp4'

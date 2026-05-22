@@ -1,0 +1,18 @@
+# Python caches
+__pycache__/
+*.py[cod]
+
+# Editor backup files
+*~
+
+# Manim render/cache output
+media/
+
+# Generated video, audio, and poster outputs
+*.mp4
+*.mp3
+*.ogg
+*.png
+
+# Local assistant/tool settings
+.claude/
